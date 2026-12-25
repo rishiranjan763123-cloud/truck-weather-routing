@@ -17,8 +17,12 @@ def _safely(action):
     except TripError as exc:
         return Response({"error": str(exc)}, status=422)
     except requests.RequestException as exc:
-        # Log only the type: the request URL contains the API key.
-        log.error("Upstream request failed: %s", type(exc).__name__)
+        # Drop the query string, which holds the API key.
+        res = exc.response
+        if res is not None:
+            log.error("Upstream %s returned %s", res.url.split("?")[0], res.status_code)
+        else:
+            log.error("Upstream request failed: %s", type(exc).__name__)
         return Response({"error": "A map or weather service is unavailable."}, status=502)
 
 
