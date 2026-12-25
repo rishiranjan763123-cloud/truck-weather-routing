@@ -1,9 +1,10 @@
 import math
+import os
 
 import requests
 from django.core.cache import cache
 
-URL = "https://api.open-meteo.com/v1/forecast"
+URL = os.getenv("WEATHER_URL", "https://api.open-meteo.com/v1/forecast")
 BATCH = 100
 
 
